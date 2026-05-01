@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Compras</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        ul { list-style-type: square; margin-top: 20px; }
+        li { margin-bottom: 5px; background: #f9f9f9; padding: 5px; border-left: 3px solid #333; }
+    </style>
+</head>
+<body>
+    <ul>
+     <li><a href="index.html">Volver</a></li>
+    </ul>
+
+<h1>Listado de compras</h1>
+<h2>¿Que necesito comprar?</h2>
+
+<input id="task" placeholder="¿Que me hace falta?...">
+
+<button onclick="addTask()">Añadir</button>
+
+<ul id="list"></ul>
+
+<br>
+<button onclick="clearAll()">Limpiar Lista de Compras</button>
+
+<script>
+// El arreglo donde se guardan las palabras
+let tasks = [];
+
+function addTask() {
+    // 1. Obtenemos el elemento del input
+    let input = document.getElementById("task");
+    
+    // 2. Si el input no está vacío, lo agregamos al arreglo
+    if (input.value !== "") {
+        tasks.push(input.value);
+        
+        // 3. Limpiamos el cuadro de texto para la siguiente tarea
+        input.value = "";
+        
+        // 4. Llamamos a la función que actualiza la lista en la pantalla
+        renderTasks();
+    }
+}
+
+function renderTasks() {
+    let listElement = document.getElementById("list");
+    
+    // Limpiamos la lista visual antes de volver a llenarla
+    listElement.innerHTML = "";
+    
+    // Recorremos el arreglo y creamos un <li> por cada elemento
+    tasks.forEach(function(item) {
+        let li = document.createElement("li");
+        li.textContent = item;
+        listElement.appendChild(li);
+    });
+}
+
+function clearAll() {
+    // Vaciamos el arreglo y actualizamos la vista
+    tasks = [];
+    renderTasks();
+}
+</script>
+
+</body>
+</html>

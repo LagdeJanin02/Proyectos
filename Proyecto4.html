@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* El fondo oscuro que cubre la pantalla */
+.capa-fondo {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Clase para mostrar el modal */
+.capa-fondo.mostrar {
+  display: block;
+}
+
+/* La caja blanca del mensaje */
+.caja-modal {
+  background: white;
+  width: 90%;
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+  text-align: center;
+}
+
+/* Botón de cerrar (la X) */
+.boton-cerrar {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#respuesta-chat {
+  margin-top: 15px;
+  color: #2c3e50;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+    <ul>
+    <li><a href="index.html">Volver</a></li>
+    </ul>
+
+<h1>¿Tienes problemas el día de hoy?, habla con mamá</h1>
+<h2>No es necesario soportar todo, todos tenemos problemas pero también tenemos a alguien con quien compartirlos</h2>
+
+<button id="abrirBtn">Habla con la mamá</button>
+
+<div id="ventana-modal" class="capa-fondo">
+  <div class="caja-modal">
+    <button id="cerrarBtn" class="boton-cerrar">×</button>
+
+    <h3 id="titulo-chat">Cuentame que necesitas</h3>
+    <p id="texto-chat">¿Cómo te sientes hoy con los trabajo de la escuela?</p>
+    
+    <input type="text" id="entrada-usuario" placeholder="Escribe aquí...">
+    <button onclick="responder()">Enviar</button>
+
+    <p id="respuesta-chat"></p>
+  </div>
+</div>
+
+<script>
+// Seleccionamos los elementos del HTML
+const modal = document.getElementById('ventana-modal');
+const btnAbrir = document.getElementById('abrirBtn');
+const btnCerrar = document.getElementById('cerrarBtn');
+
+// Función para abrir la ventana
+btnAbrir.onclick = function() {
+  modal.classList.add('mostrar');
+}
+
+// Función para cerrar la ventana
+btnCerrar.onclick = function() {
+  modal.classList.remove('mostrar');
+  // Limpiamos la conversación al cerrar
+  document.getElementById('respuesta-chat').innerHTML = "";
+  document.getElementById('entrada-usuario').value = "";
+}
+
+// Lógica de la "Conversación"
+function responder() {
+  const mensaje = document.getElementById('entrada-usuario').value.toLowerCase();
+  const respuesta = document.getElementById('respuesta-chat');
+
+  if (mensaje.includes("Mal") || mensaje.includes("Bien")) {
+    respuesta.innerHTML = "Entiendo, me alegro que me lo cuentes.";
+  } else if (mensaje.includes("Tengo muchas cosas en la cabeza") || mensaje.includes("No me seinto bien") || mensaje.includes("Cansado")) {
+    respuesta.innerHTML = "Tranquilo, respira hondo. Tú puedes con esto, ve paso a paso.";
+  } else if (mensaje !== "") {
+    respuesta.innerHTML = "Te entiendo perfectamente. ¡Gracias por compartirlo conmigo!";
+  }
+}
+</script>
+
+</body>
+</html>

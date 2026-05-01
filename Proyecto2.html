@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <ul>
+     <li><a href="index.html">Volver</a></li>
+    </ul>
+
+<h1></h1>
+<h2>Contador de Platos</h2>
+
+<p id="count" style="font-size:40px;">10</p>
+
+<button id="btnPlus">+</button>
+<button id="btnMinus">-</button>
+<button id="btnReset">Reiniciar platos</button>
+<button id="btnSave">Guardar Platos</button>
+<button id="btnLoad">Cargar Platos Anteriores</button>
+
+<script>
+
+// Add event listeners
+document.getElementById("btnPlus").addEventListener("click", increaseCount);
+document.getElementById("btnMinus").addEventListener("click", decreaseCount);
+document.getElementById("btnReset").addEventListener("click", resetCount);
+document.getElementById("btnSave").addEventListener("click", saveCount);
+document.getElementById("btnLoad").addEventListener("click", loadCount);
+
+// Declare the counter
+let count = 0;
+
+// Load counter when the page opens
+loadCount();
+
+// Function to display the counter
+function updateCount() {
+  document.getElementById("count").innerHTML = count;
+}
+
+// Function to increase the counter
+function increaseCount() {
+  count++;
+  updateCount();
+}
+
+// Function to decrease the counter
+function decreaseCount() {
+  if (count > 0) {
+  count--;
+    updateCount();
+  }
+}
+
+// Function to reset the counter
+function resetCount() {
+  count = 0;
+  updateCount();
+}
+
+// Function to save the counter
+function saveCount() {
+  localStorage.setItem("count", count);
+}
+
+// Function to load the counter
+function loadCount() {
+  let saved = localStorage.getItem("count");
+  if (saved !== null) {
+    count = Number(saved);
+  }
+  updateCount();
+}
+</script>
+
+</body>
+</html>
